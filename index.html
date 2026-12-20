@@ -1,1759 +1,940 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="BLACK LINE — премиальный мужской барбершоп. Стиль, качество и безупречный сервис. Запись онлайн.">
-<title>BLACK LINE — Премиальный мужской барбершоп</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --black: #080808;
-  --dark: #111111;
-  --gray: #191919;
-  --white: #f5f5f2;
-  --muted: #929292;
-  --accent: #c6a77b;
-  --border: rgba(255,255,255,.11);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 85px;
-}
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'Manrope', sans-serif;
-  overflow-x: hidden;
-}
-
-body.locked {
-  overflow: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.container {
-  width: min(1200px, 90%);
-  margin: auto;
-}
-
-.section {
-  padding: 110px 0;
-}
-
-.section-label {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 17px;
-  font-weight: 700;
-}
-
-.section-title {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(38px, 5vw, 65px);
-  font-weight: 500;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.section-desc {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
-  max-width: 500px;
-  margin-top: 18px;
-}
-
-.gold {
-  color: var(--accent);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 54px;
-  padding: 0 28px;
-  background: var(--accent);
-  color: #111;
-  border: 1px solid var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-size: 11px;
-  font-weight: 800;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: transparent;
-  color: var(--accent);
-}
-
-.btn-outline {
-  background: transparent;
-  color: white;
-  border-color: rgba(255,255,255,.35);
-}
-
-.btn-outline:hover {
-  background: white;
-  color: black;
-  border-color: white;
-}
-
-/* HEADER */
-
-header {
-  height: 82px;
-  display: flex;
-  align-items: center;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 100;
-  background: rgba(8,8,8,.88);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-family: 'Oswald', sans-serif;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: 3px;
-}
-
-.logo span {
-  color: var(--accent);
-}
-
-.logo small {
-  display: block;
-  font-family: 'Manrope', sans-serif;
-  font-size: 8px;
-  letter-spacing: 5px;
-  color: #999;
-  text-align: center;
-  margin-top: -5px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 30px;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #c4c4c4;
-  transition: .3s;
-}
-
-.nav-links a:hover {
-  color: var(--accent);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.header-phone {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.header-book {
-  padding: 13px 19px;
-  background: var(--accent);
-  color: black;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 800;
-}
-
-.menu-toggle {
-  display: none;
-  background: none;
-  color: white;
-  border: 0;
-  font-size: 27px;
-}
-
-/* HERO */
-
-.hero {
-  min-height: 760px;
-  height: 100vh;
-  max-height: 950px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 42%, rgba(0,0,0,.15) 100%),
-    linear-gradient(0deg, #080808 0%, transparent 35%),
-    url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=85') center/cover;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding-top: 80px;
-}
-
-.hero-tag {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-
-.hero-tag:before {
-  content: '';
-  width: 35px;
-  height: 1px;
-  background: var(--accent);
-}
-
-.hero h1 {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(65px, 10vw, 130px);
-  font-weight: 600;
-  line-height: .95;
-  letter-spacing: -2px;
-  text-transform: uppercase;
-}
-
-.hero h1 span {
-  color: var(--accent);
-  display: block;
-}
-
-.hero-text {
-  max-width: 420px;
-  margin: 30px 0;
-  color: #bcbcbc;
-  line-height: 1.8;
-  font-size: 14px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 45px;
-  left: 5%;
-  right: 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #aaa;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.scroll-indicator {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.scroll-indicator:before {
-  content: '';
-  width: 45px;
-  height: 1px;
-  background: var(--accent);
-}
-
-/* ADVANTAGES */
-
-.advantages {
-  background: #101010;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.advantages-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.advantage {
-  padding: 35px;
-  border-right: 1px solid var(--border);
-}
-
-.advantage:last-child {
-  border: none;
-}
-
-.advantage-number {
-  color: var(--accent);
-  font-family: 'Oswald', sans-serif;
-  font-size: 30px;
-}
-
-.advantage h3 {
-  font-size: 15px;
-  margin: 12px 0;
-}
-
-.advantage p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-/* SERVICES */
-
-.services {
-  background: var(--black);
-}
-
-.services-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 55px;
-  gap: 30px;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 55px;
-}
-
-.service {
-  padding: 28px 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  transition: .3s;
-}
-
-.service:hover .service-name {
-  color: var(--accent);
-}
-
-.service-name {
-  font-size: 16px;
-  font-weight: 700;
-  transition: .3s;
-}
-
-.service-info {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 8px;
-}
-
-.service-price {
-  color: var(--accent);
-  font-family: 'Oswald', sans-serif;
-  font-size: 23px;
-  white-space: nowrap;
-}
-
-/* ABOUT */
-
-.about {
-  background: #101010;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 80px;
-}
-
-.about-image {
-  height: 560px;
-  position: relative;
-}
-
-.about-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%);
-}
-
-.about-image:after {
-  content: '';
-  position: absolute;
-  width: 65%;
-  height: 65%;
-  border: 1px solid var(--accent);
-  right: -20px;
-  bottom: -20px;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.about-content {
-  position: relative;
-  z-index: 1;
-}
-
-.about-content .section-desc {
-  margin-bottom: 30px;
-}
-
-.about-stats {
-  display: flex;
-  gap: 40px;
-  margin: 35px 0;
-}
-
-.stat strong {
-  display: block;
-  font-family: 'Oswald', sans-serif;
-  font-size: 38px;
-  color: var(--accent);
-}
-
-.stat span {
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-/* GALLERY */
-
-.gallery {
-  background: var(--black);
-}
-
-.gallery-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 45px;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 280px;
-  gap: 12px;
-}
-
-.gallery-item {
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-  background: #222;
-}
-
-.gallery-item:first-child {
-  grid-row: span 2;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(80%);
-  transition: .6s;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.07);
-  filter: grayscale(0%);
-}
-
-.gallery-item:after {
-  content: 'УВЕЛИЧИТЬ +';
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  opacity: 0;
-  transition: .3s;
-}
-
-.gallery-item:hover:after {
-  opacity: 1;
-}
-
-/* MASTERS */
-
-.masters {
-  background: #101010;
-}
-
-.masters-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 50px;
-}
-
-.master-card {
-  background: #181818;
-  overflow: hidden;
-}
-
-.master-photo {
-  height: 370px;
-  overflow: hidden;
-}
-
-.master-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%);
-  transition: .5s;
-}
-
-.master-card:hover img {
-  transform: scale(1.05);
-  filter: grayscale(20%);
-}
-
-.master-info {
-  padding: 25px;
-}
-
-.master-info h3 {
-  font-family: 'Oswald', sans-serif;
-  font-size: 25px;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-.master-info p {
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 2px;
-  margin-top: 7px;
-}
-
-/* REVIEWS */
-
-.reviews {
-  background: var(--black);
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 50px;
-}
-
-.review {
-  padding: 35px;
-  background: #141414;
-  border: 1px solid var(--border);
-}
-
-.stars {
-  color: var(--accent);
-  letter-spacing: 4px;
-  font-size: 14px;
-}
-
-.review-text {
-  color: #c4c4c4;
-  font-size: 13px;
-  line-height: 1.9;
-  margin: 25px 0;
-  min-height: 100px;
-}
-
-.review-author {
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.review-date {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 5px;
-}
-
-/* CTA */
-
-.cta {
-  padding: 100px 0;
-  text-align: center;
-  background:
-    linear-gradient(rgba(0,0,0,.83), rgba(0,0,0,.9)),
-    url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-
-.cta h2 {
-  font-family: 'Oswald', sans-serif;
-  font-size: clamp(40px, 6vw, 75px);
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-.cta p {
-  color: #aaa;
-  margin: 20px auto 30px;
-  font-size: 14px;
-}
-
-/* CONTACTS */
-
-.contacts {
-  background: #101010;
-}
-
-.contacts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  margin-top: 50px;
-}
-
-.contact-list {
-  margin-top: 30px;
-}
-
-.contact-item {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.contact-item small {
-  display: block;
-  color: var(--accent);
-  letter-spacing: 2px;
-  font-size: 10px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.contact-item p,
-.contact-item a {
-  font-size: 15px;
-  color: white;
-}
-
-.map {
-  width: 100%;
-  height: 400px;
-  border: 0;
-  filter: grayscale(100%) invert(90%) contrast(90%);
-}
-
-/* BOOKING MODAL */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.85);
-  z-index: 300;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  backdrop-filter: blur(8px);
-}
-
-.modal.active {
-  display: flex;
-}
-
-.modal-content {
-  background: #171717;
-  width: min(480px, 100%);
-  padding: 40px;
-  position: relative;
-  border: 1px solid var(--border);
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  background: none;
-  border: 0;
-  color: white;
-  font-size: 25px;
-}
-
-.modal-content h2 {
-  font-family: 'Oswald', sans-serif;
-  font-size: 34px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.modal-content > p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 25px;
-}
-
-.form-group {
-  margin-bottom: 17px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 15px;
-  color: white;
-  background: #252525;
-  border: 1px solid #383838;
-  outline: none;
-  border-radius: 0;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: var(--accent);
-}
-
-.form-group select option {
-  background: #222;
-}
-
-.modal-content .btn {
-  width: 100%;
-}
-
-/* LIGHTBOX */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.96);
-  z-index: 400;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-}
-
-.lightbox.active {
-  display: flex;
-}
-
-.lightbox img {
-  max-width: 90%;
-  max-height: 85vh;
-  object-fit: contain;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 25px;
-  right: 35px;
-  color: white;
-  background: none;
-  border: none;
-  font-size: 35px;
-}
-
-/* FOOTER */
-
-footer {
-  background: #080808;
-  padding: 40px 0;
-  border-top: 1px solid var(--border);
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.copyright {
-  color: #777;
-  font-size: 11px;
-}
-
-.footer-socials {
-  display: flex;
-  gap: 20px;
-  font-size: 11px;
-  color: #aaa;
-}
-
-.footer-socials a:hover {
-  color: var(--accent);
-}
-
-/* FLOATING WHATSAPP */
-
-.whatsapp-float {
-  position: fixed;
-  right: 25px;
-  bottom: 25px;
-  z-index: 90;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #25d366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 28px;
-  box-shadow: 0 5px 25px rgba(37,211,102,.3);
-  transition: .3s;
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.1);
-}
-
-/* ANIMATION */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity .7s, transform .7s;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* MOBILE */
-
-@media(max-width: 950px) {
-  .nav-links {
-    gap: 15px;
-  }
-
-  .header-phone {
-    display: none;
-  }
-
-  .about-grid {
-    gap: 45px;
-  }
-
-  .about-image {
-    height: 450px;
-  }
-
-  .gallery-grid {
-    grid-auto-rows: 220px;
-  }
-}
-
-@media(max-width: 700px) {
-  .section {
-    padding: 75px 0;
-  }
-
-  header {
-    height: 70px;
-  }
-
-  .logo {
-    font-size: 25px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .header-book {
-    display: none;
-  }
-
-  .nav-links {
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    background: #101010;
-    flex-direction: column;
-    gap: 0;
-    padding: 15px 5% 25px;
-    display: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links li a {
-    display: block;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero {
-    min-height: 720px;
-    height: 95svh;
-    background-position: 60% center;
-  }
-
-  .hero h1 {
-    font-size: clamp(65px, 16vw, 95px);
-  }
-
-  .hero-text {
-    max-width: 330px;
-    font-size: 12px;
-  }
-
-  .hero-bottom {
-    font-size: 8px;
-    bottom: 25px;
-  }
-
-  .advantages-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .advantage {
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-    padding: 25px 10px;
-  }
-
-  .services-head,
-  .gallery-head {
-    display: block;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-
-  .about-image {
-    height: 380px;
-    margin-right: 15px;
-  }
-
-  .about-stats {
-    gap: 25px;
-  }
-
-  .stat strong {
-    font-size: 30px;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 190px;
-  }
-
-  .gallery-item:first-child {
-    grid-row: span 2;
-  }
-
-  .masters-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .master-photo {
-    height: 420px;
-  }
-
-  .reviews-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .review-text {
-    min-height: auto;
-  }
-
-  .contacts-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .map {
-    height: 300px;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .modal-content {
-    padding: 30px 22px;
-  }
-}
-
-@media(max-width: 380px) {
-  .hero-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .hero-bottom {
-    letter-spacing: 1px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-<header>
-  <div class="container nav">
-
-    <a href="#home" class="logo">
-      BLACK<span>LINE</span>
-      <small>BARBERSHOP</small>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Главная</a></li>
-      <li><a href="#services">Услуги</a></li>
-      <li><a href="#gallery">Работы</a></li>
-      <li><a href="#masters">Мастера</a></li>
-      <li><a href="#reviews">Отзывы</a></li>
-      <li><a href="#contacts">Контакты</a></li>
-    </ul>
-
-    <div class="header-right">
-      <a class="header-phone" href="tel:+77000000000">+7 700 000 00 00</a>
-      <button class="header-book" onclick="openBooking()">Записаться</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
-    </div>
-
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="container hero-content">
-
-    <div class="hero-tag">Искусство мужского стиля</div>
-
-    <h1>
-      ТВОЙ СТИЛЬ.
-      <span>ТВОИ ПРАВИЛА.</span>
-    </h1>
-
-    <p class="hero-text">
-      BLACK LINE — больше, чем барбершоп.
-      Пространство, где создают характер,
-      подчёркивают индивидуальность и ценят детали.
-    </p>
-
-    <div class="hero-buttons">
-      <button class="btn" onclick="openBooking()">Записаться онлайн →</button>
-      <a href="#services" class="btn btn-outline">Наши услуги</a>
-    </div>
-
-  </div>
-
-  <div class="hero-bottom">
-    <span>Premium barbershop</span>
-    <span class="scroll-indicator">Листайте вниз</span>
-    <span>Since 2020</span>
-  </div>
-</section>
-
-<!-- ADVANTAGES -->
-<section class="advantages">
-  <div class="container advantages-grid">
-
-    <div class="advantage">
-      <div class="advantage-number">01</div>
-      <h3>Профессионализм</h3>
-      <p>Опытные мастера, которые знают всё о мужском стиле.</p>
-    </div>
-
-    <div class="advantage">
-      <div class="advantage-number">02</div>
-      <h3>Индивидуальность</h3>
-      <p>Подбираем образ с учётом твоих особенностей и пожеланий.</p>
-    </div>
-
-    <div class="advantage">
-      <div class="advantage-number">03</div>
-      <h3>Атмосфера</h3>
-      <p>Комфортное пространство, качественный сервис и внимание к деталям.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="section services" id="services">
-  <div class="container">
-
-    <div class="services-head reveal">
-      <div>
-        <div class="section-label">Наши предложения</div>
-        <h2 class="section-title">УСЛУГИ И <span class="gold">ЦЕНЫ</span></h2>
-      </div>
-      <p class="section-desc">
-        Безупречный результат начинается с правильного выбора.
-        Выбери услугу и доверь свой стиль профессионалам.
-      </p>
-    </div>
-
-    <div class="services-grid reveal">
-
-      <div class="service">
-        <div>
-          <div class="service-name">Мужская стрижка</div>
-          <div class="service-info">Индивидуальный подбор формы и укладки · 45 мин</div>
-        </div>
-        <div class="service-price">5 000 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Стрижка машинкой</div>
-          <div class="service-info">Аккуратная короткая стрижка · 30 мин</div>
-        </div>
-        <div class="service-price">3 500 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Моделирование бороды</div>
-          <div class="service-info">Форма, контуры и уход · 30 мин</div>
-        </div>
-        <div class="service-price">3 000 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Королевское бритьё</div>
-          <div class="service-info">Горячее полотенце и классическое бритьё · 40 мин</div>
-        </div>
-        <div class="service-price">4 000 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Стрижка + борода</div>
-          <div class="service-info">Комплексное создание образа · 70 мин</div>
-        </div>
-        <div class="service-price">7 000 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Детская стрижка</div>
-          <div class="service-info">Для юных джентльменов · 40 мин</div>
-        </div>
-        <div class="service-price">4 000 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Камуфляж седины</div>
-          <div class="service-info">Естественный оттенок без резких переходов</div>
-        </div>
-        <div class="service-price">4 500 ₸</div>
-      </div>
-
-      <div class="service">
-        <div>
-          <div class="service-name">Укладка волос</div>
-          <div class="service-info">Создание завершённого образа · 20 мин</div>
-        </div>
-        <div class="service-price">2 000 ₸</div>
-      </div>
-
-    </div>
-
-    <div style="margin-top:40px">
-      <button class="btn" onclick="openBooking()">Выбрать услугу →</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section about">
-  <div class="container about-grid">
-
-    <div class="about-image reveal">
-      <img
-        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85"
-        alt="Интерьер премиального барбершопа">
-    </div>
-
-    <div class="about-content reveal">
-      <div class="section-label">О нас</div>
-      <h2 class="section-title">МЫ СОЗДАЁМ <span class="gold">ХАРАКТЕР</span></h2>
-
-      <p class="section-desc">
-        BLACK LINE — место для мужчин, которые ценят качество,
-        уверенность и собственный стиль.
-
-        Мы объединили мастерство барберов, современный подход
-        и атмосферу настоящего мужского пространства.
-      </p>
-
-      <p class="section-desc">
-        Для нас каждая деталь имеет значение:
-        от первого приветствия до финального штриха твоего образа.
-      </p>
-
-      <div class="about-stats">
-        <div class="stat">
-          <strong>5+</strong>
-          <span>Лет опыта</span>
-        </div>
-        <div class="stat">
-          <strong>3000+</strong>
-          <span>Довольных клиентов</span>
-        </div>
-        <div class="stat">
-          <strong>100%</strong>
-          <span>Внимания к деталям</span>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="BLACK LINE — барбершоп. Услуги, мастера, график работы и онлайн-запись.">
+  <title>BLACK LINE — Barbershop</title>
+  <style>
+    :root {
+      --bg: #10100f;
+      --surface: #171716;
+      --surface-2: #20201e;
+      --text: #f4f1eb;
+      --muted: #a5a19a;
+      --accent: #c6a77b;
+      --accent-light: #e0c49a;
+      --line: rgba(255,255,255,.10);
+      --green: #25d366;
+      --radius: 3px;
+      --container: 1180px;
+      --header-height: 78px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Manrope, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    body.locked { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
+    .section { padding: 104px 0; }
+    .section-label {
+      margin: 0 0 15px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      margin: 0;
+      font-family: "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+      font-size: clamp(38px, 5.4vw, 68px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+    .gold { color: var(--accent); }
+    .section-desc {
+      max-width: 520px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+    .btn {
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 25px;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      background: var(--accent);
+      color: #151412;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-align: center;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: transparent; color: var(--accent); }
+    .btn-outline { border-color: rgba(255,255,255,.28); background: transparent; color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); background: var(--accent); color: #151412; }
+    .btn-small { min-height: 42px; padding: 0 16px; font-size: 9px; }
+    .text-link { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .text-link:hover { color: var(--accent-light); }
+    .muted { color: var(--muted); }
+
+    /* Шапка */
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: var(--header-height);
+      border-bottom: 1px solid var(--line);
+      background: rgba(16,16,15,.91);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      font-family: "Arial Narrow", Impact, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: .055em;
+      line-height: .9;
+    }
+    .logo span { color: var(--accent); }
+    .logo small {
+      margin-top: 7px;
+      color: #8d8982;
+      font-family: Arial, sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      letter-spacing: .42em;
+      text-align: center;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(13px, 2vw, 27px); padding: 0; margin: 0; list-style: none; }
+    .nav-links a {
+      color: #d0ccc5;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .header-right { display: flex; align-items: center; gap: 18px; }
+    .header-phone { color: var(--text); font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .header-book { min-height: 42px; padding: 0 17px; border: 1px solid var(--accent); background: var(--accent); color: #151412; font-size: 9px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .header-book:hover { background: transparent; color: var(--accent); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: transparent; color: white; font-size: 23px; }
+
+    /* Первый экран */
+    .hero {
+      position: relative;
+      min-height: min(850px, 100svh);
+      padding: calc(var(--header-height) + 105px) 0 95px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 76% 46%, rgba(198,167,123,.13), transparent 28%),
+        linear-gradient(90deg, #10100f 0%, rgba(16,16,15,.96) 35%, rgba(16,16,15,.62) 100%),
+        linear-gradient(135deg, #292722, #10100f 58%);
+      background-position: center;
+      background-size: cover;
+    }
+    .hero:after {
+      position: absolute;
+      right: -7%;
+      bottom: -34%;
+      width: min(58vw, 760px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(198,167,123,.18);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 790px; }
+    .hero-tag { display: flex; align-items: center; gap: 13px; margin-bottom: 25px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+    .hero-tag:before { width: 35px; height: 1px; background: var(--accent); content: ""; }
+    .hero h1 {
+      margin: 0;
+      font-family: "Arial Narrow", Impact, sans-serif;
+      font-size: clamp(64px, 10vw, 132px);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero-text { max-width: 440px; margin: 28px 0 30px; color: #c1bdb6; font-size: 14px; line-height: 1.9; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-bottom {
+      position: absolute;
+      right: 24px;
+      bottom: 28px;
+      left: 24px;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #aaa59d;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* Преимущества */
+    .advantages { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #151514; }
+    .advantages-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .advantage { min-height: 185px; padding: 32px 34px; border-right: 1px solid var(--line); }
+    .advantage:first-child { padding-left: 0; }
+    .advantage:last-child { border-right: 0; }
+    .advantage-number { color: var(--accent); font-family: "Arial Narrow", Impact, sans-serif; font-size: 28px; }
+    .advantage h3 { margin: 9px 0 7px; font-size: 14px; }
+    .advantage p { max-width: 290px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    /* Услуги */
+    .services { background: var(--bg); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 44px; }
+    .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 55px; }
+    .service {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-name { font-size: 14px; font-weight: 800; transition: color .2s; }
+    .service:hover .service-name { color: var(--accent); }
+    .service-info { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .service-price { flex-shrink: 0; color: var(--accent); font-family: "Arial Narrow", Impact, sans-serif; font-size: 22px; white-space: nowrap; }
+    .empty-state { padding: 35px 25px; border: 1px dashed rgba(198,167,123,.35); color: var(--muted); font-size: 12px; line-height: 1.8; text-align: center; }
+    .section-action { margin-top: 32px; }
+
+    /* О барбершопе */
+    .about { background: #171716; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(40px, 8vw, 100px); }
+    .about-visual { position: relative; min-height: 470px; }
+    .about-visual:after { position: absolute; right: -15px; bottom: -15px; z-index: 0; width: 62%; height: 62%; border: 1px solid var(--accent); content: ""; pointer-events: none; }
+  </style>
+</head>        <div class="hero-tag">BLACK LINE BARBERSHOP</div>
+        <h1>ТВОЙ СТИЛЬ.<span>ТВОИ ПРАВИЛА.</span></h1>
+        <p class="hero-text" id="heroText">Место, где мастерство, индивидуальный подход и внимание к деталям помогают создать твой образ.</p>
+        <div class="hero-buttons">
+          <button class="btn" type="button" onclick="openBooking()">Записаться онлайн <span aria-hidden="true">→</span></button>
+          <a href="#services" class="btn btn-outline">Наши услуги</a>
         </div>
       </div>
-
-      <button class="btn btn-outline" onclick="openBooking()">Стать клиентом →</button>
-    </div>
-
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="section gallery" id="gallery">
-  <div class="container">
-
-    <div class="gallery-head reveal">
-      <div>
-        <div class="section-label">Наши работы</div>
-        <h2 class="section-title">СТИЛЬ В <span class="gold">ДЕТАЛЯХ</span></h2>
-        <p class="section-desc">Каждый образ — результат мастерства и внимания к деталям.</p>
+      <div class="hero-bottom">
+        <span>Мужской стиль без компромиссов</span>
+        <span>BLACK LINE · BARBERSHOP</span>
       </div>
-    </div>
+    </section>
 
-    <div class="gallery-grid reveal">
-
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85" alt="Барбершоп и стрижка" loading="lazy">
-      </div>
-
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1622286346003-c5c9e3f4e1f1?auto=format&fit=crop&w=900&q=85" alt="Мужская стрижка" loading="lazy">
-      </div>
-
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85" alt="Работа барбера" loading="lazy">
-      </div>
-
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85" alt="Барбер за работой" loading="lazy">
-      </div>
-
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85" alt="Мужской образ" loading="lazy">
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- MASTERS -->
-<section class="section masters" id="masters">
-  <div class="container">
-
-    <div class="section-label">Команда профессионалов</div>
-    <h2 class="section-title reveal">ТВОЙ МАСТЕР — <span class="gold">НАШ ГОРДОСТЬ</span></h2>
-    <p class="section-desc reveal">
-      За каждым идеальным образом стоит человек,
-      который любит своё дело.
-    </p>
-
-    <div class="masters-grid">
-
-      <div class="master-card reveal">
-        <div class="master-photo">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Мастер Александр" loading="lazy">
+    <section class="advantages" aria-label="Преимущества">
+      <div class="container advantages-grid">
+        <div class="advantage">
+          <div class="advantage-number">01</div>
+          <h3>Мастерство</h3>
+          <p>Внимание к форме, деталям и пожеланиям каждого гостя.</p>
         </div>
-        <div class="master-info">
-          <h3>Александр</h3>
-          <p>ТОП-БАРБЕР · 7 ЛЕТ ОПЫТА</p>
+        <div class="advantage">
+          <div class="advantage-number">02</div>
+          <h3>Индивидуальный подход</h3>
+          <p>Обсуждаем желаемый результат до начала работы.</p>
+        </div>
+        <div class="advantage">
+          <div class="advantage-number">03</div>
+          <h3>Комфорт</h3>
+          <p>Спокойная атмосфера и сервис, в котором всё продумано.</p>
         </div>
       </div>
+    </section>
 
-      <div class="master-card reveal">
-        <div class="master-photo">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85" alt="Мастер Максим" loading="lazy">
-        </div>
-        <div class="master-info">
-          <h3>Максим</h3>
-          <p>БАРБЕР · 5 ЛЕТ ОПЫТА</p>
-        </div>
-      </div>
-
-      <div class="master-card reveal">
-        <div class="master-photo">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85" alt="Мастер Дмитрий" loading="lazy">
-        </div>
-        <div class="master-info">
-          <h3>Дмитрий</h3>
-          <p>БАРБЕР · 4 ГОДА ОПЫТА</p>
-        </div>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- REVIEWS -->
-<section class="section reviews" id="reviews">
-  <div class="container">
-
-    <div class="section-label">Мнение клиентов</div>
-    <h2 class="section-title reveal">ОНИ УЖЕ <span class="gold">В BLACK LINE</span></h2>
-
-    <div class="reviews-grid">
-
-      <div class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">
-          Отличное место! Атмосфера на высоте, мастера знают своё дело.
-          Стрижка получилась именно такой, как я хотел. Обязательно вернусь.
-        </p>
-        <div class="review-author">Артём</div>
-        <div class="review-date">Постоянный клиент</div>
-      </div>
-
-      <div class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">
-          Очень приятный интерьер и профессиональный подход.
-          Отдельное спасибо за внимание к деталям и качественную работу.
-        </p>
-        <div class="review-author">Максим</div>
-        <div class="review-date">Постоянный клиент</div>
-      </div>
-
-      <div class="review reveal">
-        <div class="stars">★★★★★</div>
-        <p class="review-text">
-          Давно искал своего барбера и наконец нашёл.
-          Всё аккуратно, стильно и без лишних разговоров.
-          Рекомендую!
-        </p>
-        <div class="review-author">Денис</div>
-        <div class="review-date">Постоянный клиент</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <div class="container reveal">
-    <div class="section-label">Время обновить образ</div>
-    <h2>ТВОЙ СТИЛЬ НАЧИНАЕТСЯ <span class="gold">ЗДЕСЬ</span></h2>
-    <p>Запишись на удобное время и доверь свой образ профессионалам.</p>
-    <button class="btn" onclick="openBooking()">Записаться сейчас →</button>
-  </div>
-</section>
-
-<!-- CONTACTS -->
-<section class="section contacts" id="contacts">
-  <div class="container">
-
-    <div class="section-label">Мы всегда на связи</div>
-    <h2 class="section-title">НАШИ <span class="gold">КОНТАКТЫ</span></h2>
-
-    <div class="contacts-grid">
-
-      <div>
-        <p class="section-desc">
-          Будем рады видеть тебя в BLACK LINE.
-          Приходи за своим идеальным образом.
-        </p>
-
-        <div class="contact-list">
-
-          <div class="contact-item">
-            <small>Наш адрес</small>
-            <p id="addressText">Укажите ваш адрес, город</p>
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-label">Прайс-лист</div>
+            <h2 class="section-title">УСЛУГИ И <span class="gold">ЦЕНЫ</span></h2>
           </div>
-
-          <div class="contact-item">
-            <small>Телефон</small>
-            <a href="tel:+77000000000">+7 700 000 00 00</a>
-          </div>
-
-          <div class="contact-item">
-            <small>График работы</small>
-            <p>Ежедневно: 10:00 — 22:00</p>
-          </div>
-
-          <div class="contact-item">
-            <small>WhatsApp</small>
-            <a href="https://wa.me/77000000000" target="_blank" rel="noopener">Написать нам →</a>
-          </div>
-
+          <p class="section-desc">Актуальные услуги и стоимость. Цены и описание можно менять в панели управления.</p>
         </div>
-
-        <button class="btn" style="margin-top:30px" onclick="openBooking()">Записаться на стрижку</button>
+        <div class="services-grid" id="servicesGrid"></div>
+        <div class="section-action"><button class="btn" type="button" onclick="openBooking()">Выбрать услугу <span aria-hidden="true">→</span></button></div>
       </div>
+    </section>
 
-      <div>
-        <iframe
-          class="map"
-          src="https://maps.google.com/maps?q=Petropavl%20Kazakhstan&t=&z=13&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
-          title="Карта расположения барбершопа">
-        </iframe>
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <img class="about-image" id="aboutImage" alt="Интерьер BLACK LINE" hidden>
+          <div class="image-placeholder" id="aboutImagePlaceholder"><span>Добавьте фотографию<br>интерьера в панели управления</span></div>
+        </div>
+        <div class="about-content reveal">
+          <div class="section-label">О барбершопе</div>
+          <h2 class="section-title">МЫ СОЗДАЁМ <span class="gold">ХАРАКТЕР</span></h2>
+          <p class="section-desc" id="aboutText">BLACK LINE — пространство мужского стиля. Здесь можно рассказать о философии барбершопа, подходе мастеров и сервисе.</p>
+          <div class="about-stats">
+            <div class="stat"><strong>01</strong><span>Твой стиль</span></div>
+            <div class="stat"><strong>02</strong><span>Наш подход</span></div>
+            <div class="stat"><strong>03</strong><span>Твои детали</span></div>
+          </div>
+          <button class="btn btn-outline" type="button" onclick="openBooking()">Стать клиентом <span aria-hidden="true">→</span></button>
+        </div>
       </div>
+    </section>
 
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-label">Атмосфера пространства</div>
+            <h2 class="section-title">BLACK LINE В <span class="gold">ДЕТАЛЯХ</span></h2>
+            <p class="section-desc">Загрузите реальные фотографии интерьера, рабочих мест и пространства барбершопа.</p>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section masters" id="masters">
+      <div class="container">
+        <div class="section-label">Команда</div>
+        <h2 class="section-title reveal">ТВОЙ МАСТЕР — <span class="gold">ТВОЙ СТИЛЬ</span></h2>
+        <p class="section-desc reveal">Добавьте карточки мастеров, фотографии, специализацию и индивидуальный график работы.</p>
+        <div class="masters-grid" id="mastersGrid"></div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-label">Отзывы гостей</div>
+        <h2 class="section-title reveal">ВАШЕ <span class="gold">МНЕНИЕ</span></h2>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container reveal">
+        <div class="section-label">Время обновить образ</div>
+        <h2>ТВОЙ СТИЛЬ НАЧИНАЕТСЯ <span class="gold">ЗДЕСЬ</span></h2>
+        <p>Выбери услугу и отправь заявку на удобное время.</p>
+        <button class="btn" type="button" onclick="openBooking()">Записаться сейчас <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="section-label">Будем рады видеть вас</div>
+        <h2 class="section-title">НАШИ <span class="gold">КОНТАКТЫ</span></h2>
+        <div class="contacts-grid">
+          <div>
+            <p class="section-desc">Адрес, телефон, расписание и WhatsApp можно изменить в панели управления сайтом.</p>
+            <div class="contact-list">
+              <div class="contact-item"><small>Адрес</small><p id="addressText">Укажите адрес барбершопа</p></div>
+              <div class="contact-item"><small>Телефон</small><a id="contactPhone" href="#contacts">Добавьте номер телефона</a></div>
+              <div class="contact-item"><small>График работы</small><p id="businessHours">Укажите расписание барбершопа</p></div>
+              <div class="contact-item"><small>WhatsApp</small><a id="contactWhatsapp" href="#contacts">Добавьте ссылку WhatsApp</a></div>
+              <div class="contact-item" id="instagramRow" hidden><small>Instagram</small><a id="instagramLink" href="#" target="_blank" rel="noopener">Открыть Instagram →</a></div>
+            </div>
+            <button class="btn" style="margin-top:27px" type="button" onclick="openBooking()">Записаться на стрижку</button>
+          </div>
+          <div class="map-wrap" id="mapWrap"><div class="map-placeholder">Укажите адрес в панели управления —<br>здесь появится карта расположения.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <a href="#home" class="logo">BLACK<span>LINE</span><small>BARBERSHOP</small></a>
+      <div class="copyright">© <span id="currentYear"></span> BLACK LINE. Все права защищены.</div>
+      <div class="footer-links">
+        <a id="footerWhatsapp" href="#contacts">WHATSAPP</a>
+        <a id="footerInstagram" href="#contacts" hidden>INSTAGRAM</a>
+        <button class="admin-open" type="button" onclick="openAdmin()">Панель управления</button>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#contacts" aria-label="WhatsApp" hidden>✆</a>
+
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" type="button" onclick="closeBooking()" aria-label="Закрыть">×</button>
+      <div class="section-label">BLACK LINE BARBERSHOP</div>
+      <h2 id="bookingTitle">ОНЛАЙН-ЗАПИСЬ</h2>
+      <p>Заполните форму. Заявка откроется в WhatsApp для подтверждения.</p>
+      <form id="bookingForm">
+        <div class="form-group"><label for="clientName">Ваше имя</label><input id="clientName" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required></div>
+        <div class="form-group"><label for="clientPhone">Номер телефона</label><input id="clientPhone" type="tel" placeholder="+7 ..." autocomplete="tel" required></div>
+        <div class="form-group"><label for="clientService">Услуга</label><select id="clientService" required><option value="">Сначала добавьте услуги в прайс-лист</option></select></div>
+        <div class="form-group"><label for="clientMaster">Мастер (необязательно)</label><select id="clientMaster"><option value="">Не имеет значения</option></select></div>
+        <div class="form-group"><label for="clientDate">Желаемая дата</label><input id="clientDate" type="date" required></div>
+        <div class="form-group"><label for="clientTime">Желаемое время</label><input id="clientTime" type="time" required></div>
+        <div class="form-group"><label for="clientComment">Комментарий (необязательно)</label><textarea id="clientComment" placeholder="Пожелания к записи"></textarea></div>
+        <button class="btn" type="submit">Отправить в WhatsApp →</button>
+      </form>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-content">
+  <div class="admin-modal" id="adminModal" aria-hidden="true">
+    <div class="admin-shell" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-top">
+        <div><h2 id="adminTitle">Управление BLACK LINE</h2><p>Изменения сохраняются в этом браузере</p></div>
+        <div class="admin-top-actions">
+          <button class="btn btn-small btn-outline" type="button" onclick="exportBackup()">Экспорт данных</button>
+          <button class="admin-close" type="button" onclick="closeAdmin()" aria-label="Закрыть">×</button>
+        </div>
+      </div>
+      <div class="admin-tabs" role="tablist" aria-label="Разделы панели управления">
+        <button class="admin-tab active" type="button" data-tab="settings">Контакты и сайт</button>
+        <button class="admin-tab" type="button" data-tab="services">Услуги и цены</button>
+        <button class="admin-tab" type="button" data-tab="masters">Мастера</button>
+        <button class="admin-tab" type="button" data-tab="gallery">Фотографии</button>
+        <button class="admin-tab" type="button" data-tab="reviews">Отзывы</button>
+      </div>
+      <div class="admin-body">
+        <section class="admin-panel active" id="admin-settings">
+          <h3>Основная информация</h3>
+          <p class="admin-help">Заполните реальные данные барбершопа. Неуказанные поля на сайте будут показаны как подсказки для заполнения.</p>
+          <form id="settingsForm">
+            <div class="admin-form-grid">
+              <div class="form-group"><label for="adminAddress">Адрес</label><input id="adminAddress" type="text" placeholder="Улица, дом, город"></div>
+              <div class="form-group"><label for="adminPhone">Телефон</label><input id="adminPhone" type="tel" placeholder="+7 ..."></div>
+              <div class="form-group"><label for="adminWhatsapp">WhatsApp — номер или ссылка</label><input id="adminWhatsapp" type="text" placeholder="77000000000 или https://wa.me/..."></div>
+              <div class="form-group"><label for="adminInstagram">Instagram (необязательно)</label><input id="adminInstagram" type="url" placeholder="https://instagram.com/ваш_аккаунт"></div>
+              <div class="form-group admin-field-full"><label for="adminHours">График работы барбершопа</label><textarea id="adminHours" placeholder="Пн–Пт: 10:00–20:00&#10;Сб–Вс: 10:00–18:00"></textarea></div>
+              <div class="form-group admin-field-full"><label for="adminAbout">Текст о барбершопе</label><textarea id="adminAbout" placeholder="Расскажите о барбершопе, команде и подходе к работе"></textarea></div>
+              <div class="form-group admin-field-full">
+                <label for="adminAboutPhoto">Главная фотография интерьера</label>
+                <div class="admin-photo-row"><img class="admin-photo-preview" id="aboutPhotoPreview" alt="Предпросмотр фотографии"><input class="admin-file" id="adminAboutPhoto" type="file" accept="image/*"></div>
+              </div>
+            </div>
+            <div class="admin-actions"><button class="btn btn-small" type="submit">Сохранить информацию</button></div>
+            <div class="admin-status" id="settingsStatus" aria-live="polite"></div>
+          </form>
+          <div class="backup-row">
+            <button class="btn btn-small btn-outline" type="button" onclick="document.getElementById('backupInput').click()">Импортировать резервную копию</button>
+            <input id="backupInput" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="admin-note">Панель предназначена для локального редактирования. Она не защищена серверной авторизацией: не размещайте в ней секретные данные. Чтобы изменения автоматически видели все посетители и чтобы несколько сотрудников могли работать с одной базой, потребуется серверная CMS или административная система.</div>
+        </section>
 
-    <a href="#home" class="logo">
-      BLACK<span>LINE</span>
-      <small>BARBERSHOP</small>
-    </a>
+        <section class="admin-panel" id="admin-services">
+          <h3>Услуги и цены</h3>
+          <p class="admin-help">Добавляйте услуги, меняйте названия, описание, продолжительность и стоимость. Пустая цена на сайте будет обозначена как «Уточняется».</p>
+          <div class="admin-list" id="servicesAdminList"></div>
+          <div class="admin-actions">
+            <button class="btn btn-small btn-outline" type="button" id="addServiceBtn">+ Добавить услугу</button>
+            <button class="btn btn-small" type="button" id="saveServicesBtn">Сохранить услуги</button>
+          </div>
+          <div class="admin-status" id="servicesStatus" aria-live="polite"></div>
+        </section>
 
-    <div class="copyright">
-      © 2026 BLACK LINE. Все права защищены.
+        <section class="admin-panel" id="admin-masters">
+          <h3>Мастера и их график</h3>
+          <p class="admin-help">Для каждого мастера можно указать имя, специализацию, опыт, загрузить фотографию и записать индивидуальный график. Например: «Пн–Пт 10:00–19:00; Сб 10:00–16:00; Вс — выходной».</p>
+          <div class="admin-list" id="mastersAdminList"></div>
+          <div class="admin-actions">
+            <button class="btn btn-small btn-outline" type="button" id="addMasterBtn">+ Добавить мастера</button>
+            <button class="btn btn-small" type="button" id="saveMastersBtn">Сохранить мастеров</button>
+          </div>
+          <div class="admin-status" id="mastersStatus" aria-live="polite"></div>
+        </section>
+
+        <section class="admin-panel" id="admin-gallery">
+          <h3>Фотографии интерьера</h3>
+          <p class="admin-help">Загружайте реальные фотографии барбершопа. Изображения автоматически уменьшаются перед сохранением, чтобы занимать меньше места.</p>
+          <div class="form-group"><label for="galleryUpload">Добавить фотографии</label><input class="admin-file" id="galleryUpload" type="file" accept="image/*" multiple></div>
+          <div class="admin-list" id="galleryAdminList"></div>
+          <div class="admin-actions"><button class="btn btn-small" type="button" id="saveGalleryBtn">Сохранить фотографии</button></div>
+          <div class="admin-status" id="galleryStatus" aria-live="polite"></div>
+        </section>
+
+        <section class="admin-panel" id="admin-reviews">
+          <h3>Отзывы клиентов</h3>
+          <p class="admin-help">Добавляйте только настоящие отзывы с разрешения клиентов. Неиспользуемые карточки можно удалить.</p>
+          <div class="admin-list" id="reviewsAdminList"></div>
+          <div class="admin-actions">
+            <button class="btn btn-small btn-outline" type="button" id="addReviewBtn">+ Добавить отзыв</button>
+            <button class="btn btn-small" type="button" id="saveReviewsBtn">Сохранить отзывы</button>
+          </div>
+          <div class="admin-status" id="reviewsStatus" aria-live="polite"></div>
+        </section>
+      </div>
     </div>
+  </div>      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      attachGalleryClicks();
+    }
 
-    <div class="footer-socials">
-      <a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
-      <a href="https://wa.me/77000000000" target="_blank" rel="noopener">WHATSAPP</a>
-    </div>
+    // Мобильное меню
+    const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    menuToggle.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuToggle.textContent = opened ? "×" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(opened));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.textContent = "☰";
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
 
-  </div>
-</footer>
+    // Онлайн-запись
+    const bookingModal = document.getElementById("bookingModal");
+    function openBooking() {
+      bookingModal.classList.add("active");
+      bookingModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+      setTimeout(() => document.getElementById("clientName").focus(), 50);
+    }
+    function closeBooking() {
+      bookingModal.classList.remove("active");
+      bookingModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+    }
+    bookingModal.addEventListener("click", event => { if (event.target === bookingModal) closeBooking(); });
 
-<!-- WHATSAPP BUTTON -->
-<a href="https://wa.me/77000000000"
-   class="whatsapp-float"
-   target="_blank"
-   rel="noopener"
-   aria-label="Написать в WhatsApp">
-  ☎
-</a>
+    const dateInput = document.getElementById("clientDate");
+    const now = new Date();
+    dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-<!-- BOOKING MODAL -->
-<div class="modal" id="bookingModal">
-  <div class="modal-content">
-
-    <button class="modal-close" onclick="closeBooking()" aria-label="Закрыть">×</button>
-
-    <div class="section-label">BLACK LINE BARBERSHOP</div>
-    <h2>ОНЛАЙН-ЗАПИСЬ</h2>
-    <p>Оставь данные — мы подготовим сообщение для WhatsApp.</p>
-
-    <form id="bookingForm">
-
-      <div class="form-group">
-        <label for="clientName">Твоё имя</label>
-        <input id="clientName" type="text" placeholder="Как к тебе обращаться?" required>
-      </div>
-
-      <div class="form-group">
-        <label for="clientPhone">Номер телефона</label>
-        <input id="clientPhone" type="tel" placeholder="+7 700 000 00 00" required>
-      </div>
-
-      <div class="form-group">
-        <label for="clientService">Выбери услугу</label>
-        <select id="clientService" required>
-          <option value="">Выбрать услугу</option>
-          <option>Мужская стрижка — 5 000 ₸</option>
-          <option>Стрижка машинкой — 3 500 ₸</option>
-          <option>Моделирование бороды — 3 000 ₸</option>
-          <option>Королевское бритьё — 4 000 ₸</option>
-          <option>Стрижка + борода — 7 000 ₸</option>
-          <option>Детская стрижка — 4 000 ₸</option>
-          <option>Камуфляж седины — 4 500 ₸</option>
-          <option>Укладка волос — 2 000 ₸</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="clientDate">Желаемая дата</label>
-        <input id="clientDate" type="date" required>
-      </div>
-
-      <div class="form-group">
-        <label for="clientTime">Желаемое время</label>
-        <select id="clientTime" required>
-          <option value="">Выбрать время</option>
-          <option>10:00</option>
-          <option>11:00</option>
-          <option>12:00</option>
-          <option>13:00</option>
-          <option>14:00</option>
-          <option>15:00</option>
-          <option>16:00</option>
-          <option>17:00</option>
-          <option>18:00</option>
-          <option>19:00</option>
-          <option>20:00</option>
-          <option>21:00</option>
-        </select>
-      </div>
-
-      <button type="submit" class="btn">Отправить в WhatsApp →</button>
-
-    </form>
-
-  </div>
-</div>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Закрыть">×</button>
-  <img id="lightboxImage" src="" alt="Увеличенная фотография работы">
-</div>
-
-<script>
-
-// ===================================
-// НАСТРОЙКИ САЙТА
-// ===================================
-
-// Укажи реальный номер WhatsApp.
-// Формат: код страны + номер, без +, пробелов и скобок.
-const WHATSAPP_NUMBER = "77000000000";
-
-// ===================================
-// МОБИЛЬНОЕ МЕНЮ
-// ===================================
-
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuToggle.textContent = isOpen ? '×' : '☰';
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.textContent = '☰';
-    menuToggle.setAttribute('aria-expanded', 'false');
-  });
-});
-
-// ===================================
-// МОДАЛЬНОЕ ОКНО ЗАПИСИ
-// ===================================
-
-const bookingModal = document.getElementById('bookingModal');
-
-function openBooking() {
-  bookingModal.classList.add('active');
-  document.body.classList.add('locked');
-}
-
-function closeBooking() {
-  bookingModal.classList.remove('active');
-  document.body.classList.remove('locked');
-}
-
-bookingModal.addEventListener('click', event => {
-  if (event.target === bookingModal) closeBooking();
-});
-
-// ===================================
-// ФОРМА ЗАПИСИ WHATSAPP
-// ===================================
-
-const dateInput = document.getElementById('clientDate');
-
-// Запрет выбора прошедшей даты
-const today = new Date();
-const localToday = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split('T')[0];
-
-dateInput.min = localToday;
-
-document.getElementById('bookingForm').addEventListener('submit', function(event) {
-  event.preventDefault();
-
-  const name = document.getElementById('clientName').value.trim();
-  const phone = document.getElementById('clientPhone').value.trim();
-  const service = document.getElementById('clientService').value;
-  const date = document.getElementById('clientDate').value;
-  const time = document.getElementById('clientTime').value;
-
-  if (!name || !phone || !service || !date || !time) {
-    alert('Пожалуйста, заполни все поля.');
-    return;
-  }
-
-  if (!/^[+0-9()\s-]{7,20}$/.test(phone)) {
-    alert('Проверь правильность номера телефона.');
-    return;
-  }
-
-  const formattedDate = new Date(date + 'T12:00:00')
-    .toLocaleDateString('ru-RU');
-
-  const message =
-`Здравствуйте! Хочу записаться в BLACK LINE.
+    document.getElementById("bookingForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const whatsappUrl = getWhatsAppUrl();
+      if (!whatsappUrl) {
+        alert("Сначала укажите номер или ссылку WhatsApp в панели управления сайта.");
+        return;
+      }
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const service = document.getElementById("clientService").value;
+      const master = document.getElementById("clientMaster").value || "Без предпочтений";
+      const date = document.getElementById("clientDate").value;
+      const time = document.getElementById("clientTime").value;
+      const comment = document.getElementById("clientComment").value.trim();
+      if (!name || !phone || !service || !date || !time) {
+        alert("Пожалуйста, заполните обязательные поля.");
+        return;
+      }
+      if (!/^[+0-9()\s-]{7,22}$/.test(phone)) {
+        alert("Проверьте правильность номера телефона.");
+        return;
+      }
+      const formattedDate = new Date(date + "T12:00:00").toLocaleDateString("ru-RU");
+      const message = `Здравствуйте! Хочу записаться в BLACK LINE.
 
 Имя: ${name}
 Телефон: ${phone}
 Услуга: ${service}
+Мастер: ${master}
 Дата: ${formattedDate}
-Время: ${time}
+Время: ${time}${comment ? "\nКомментарий: " + comment : ""}
 
-Буду ждать подтверждения записи!`;
+Прошу подтвердить возможность записи.`;
+      const target = whatsappUrl.includes("?") ? whatsappUrl + "&text=" + encodeURIComponent(message) : whatsappUrl.replace(/\/$/, "") + "?text=" + encodeURIComponent(message);
+      window.open(target, "_blank", "noopener,noreferrer");
+      closeBooking();
+    });
 
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappURL, '_blank', 'noopener');
-
-  closeBooking();
-});
-
-// ===================================
-// ГАЛЕРЕЯ — УВЕЛИЧЕНИЕ ФОТО
-// ===================================
-
-const lightbox = document.getElementById('lightbox');
-const lightboxImage = document.getElementById('lightboxImage');
-
-document.querySelectorAll('.gallery-item img').forEach(img => {
-  img.addEventListener('click', () => {
-    lightboxImage.src = img.src;
-    lightboxImage.alt = img.alt;
-    lightbox.classList.add('active');
-    document.body.classList.add('locked');
-  });
-});
-
-function closeLightbox() {
-  lightbox.classList.remove('active');
-  document.body.classList.remove('locked');
-  lightboxImage.src = '';
-}
-
-lightbox.addEventListener('click', event => {
-  if (event.target === lightbox) closeLightbox();
-});
-
-// ===================================
-// КЛАВИАТУРА: ESC
-// ===================================
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    closeBooking();
-    closeLightbox();
-    navLinks.classList.remove('open');
-    menuToggle.textContent = '☰';
-  }
-});
-
-// ===================================
-// ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ ПРИ ПРОКРУТКЕ
-// ===================================
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+    // Панель управления
+    const adminModal = document.getElementById("adminModal");
+    function openAdmin() {
+      fillSettingsForm();
+      renderServicesAdmin();
+      renderMastersAdmin();
+      renderGalleryAdmin();
+      renderReviewsAdmin();
+      adminModal.classList.add("active");
+      adminModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("locked");
+      setAdminTab("settings");
     }
-  });
-}, {
-  threshold: 0.12
-});
+    function closeAdmin() {
+      adminModal.classList.remove("active");
+      adminModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("locked");
+    }
+    function setAdminTab(tab) {
+      document.querySelectorAll(".admin-tab").forEach(button => button.classList.toggle("active", button.dataset.tab === tab));
+      document.querySelectorAll(".admin-panel").forEach(panel => panel.classList.toggle("active", panel.id === "admin-" + tab));
+    }
+    document.querySelectorAll(".admin-tab").forEach(button => button.addEventListener("click", () => setAdminTab(button.dataset.tab)));
+    adminModal.addEventListener("click", event => { if (event.target === adminModal) closeAdmin(); });
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
+    function fillSettingsForm() {
+      const s = siteData.settings;
+      document.getElementById("adminAddress").value = s.address || "";
+      document.getElementById("adminPhone").value = s.phone || "";
+      document.getElementById("adminWhatsapp").value = s.whatsapp || "";
+      document.getElementById("adminInstagram").value = s.instagram || "";
+      document.getElementById("adminHours").value = s.businessHours || "";
+      document.getElementById("adminAbout").value = s.aboutText || "";
+      const preview = document.getElementById("aboutPhotoPreview");
+      preview.src = s.aboutPhoto || "";
+      preview.style.visibility = s.aboutPhoto ? "visible" : "hidden";
+      aboutPhotoDraft = s.aboutPhoto || "";
+      document.getElementById("adminAboutPhoto").value = "";
+      document.getElementById("settingsStatus").textContent = "";
+    }
 
-</script>
+    document.getElementById("adminAboutPhoto").addEventListener("change", async event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        aboutPhotoDraft = await compressImage(file, 1700, .8);
+        const preview = document.getElementById("aboutPhotoPreview");
+        preview.src = aboutPhotoDraft;
+        preview.style.visibility = "visible";
+      } catch (error) {
+        alert(error.message);
+      }
+    });
 
+    document.getElementById("settingsForm").addEventListener("submit", event => {
+      event.preventDefault();
+      siteData.settings = {
+        ...siteData.settings,
+        address: document.getElementById("adminAddress").value.trim(),
+        phone: document.getElementById("adminPhone").value.trim(),
+        whatsapp: document.getElementById("adminWhatsapp").value.trim(),
+        instagram: document.getElementById("adminInstagram").value.trim(),
+        businessHours: document.getElementById("adminHours").value.trim(),
+        aboutText: document.getElementById("adminAbout").value.trim(),
+        aboutPhoto: aboutPhotoDraft
+      };
+      if (saveData()) {
+        renderSite();
+        document.getElementById("settingsStatus").textContent = "Информация сохранена.";
+      }
+    });
+
+    function renderServicesAdmin() {
+      const list = document.getElementById("servicesAdminList");
+      list.innerHTML = siteData.services.map(service => `<div class="admin-card service-admin-row" data-id="${escapeHTML(service.id)}">
+        <div class="admin-card-head"><strong>Услуга</strong><button class="admin-remove" type="button" data-remove-service>Удалить</button></div>
+        <div class="admin-card-grid">
+          <div class="form-group"><label>Название</label><input data-field="name" value="${escapeHTML(service.name)}" placeholder="Название услуги"></div>
+          <div class="form-group"><label>Цена</label><input data-field="price" value="${escapeHTML(service.price)}" placeholder="Например, 5000"></div>
+          <div class="form-group"><label>Описание</label><input data-field="description" value="${escapeHTML(service.description)}" placeholder="Краткое описание"></div>
+          <div class="form-group"><label>Продолжительность</label><input data-field="duration" value="${escapeHTML(service.duration)}" placeholder="Например, 45 минут"></div>
+        </div>
+      </div>`).join("");
+      if (!siteData.services.length) list.innerHTML = `<div class="empty-state">Список услуг пуст. Нажмите «Добавить услугу».</div>`;
+      document.getElementById("servicesStatus").textContent = "";
+    }
+
+    function collectServices() {
+      return [...document.querySelectorAll(".service-admin-row")].map(row => ({
+        id: row.dataset.id || uid("service"),
+        name: row.querySelector('[data-field="name"]').value.trim(),
+        price: row.querySelector('[data-field="price"]').value.trim(),
+        description: row.querySelector('[data-field="description"]').value.trim(),
+        duration: row.querySelector('[data-field="duration"]').value.trim()
+      })).filter(service => service.name);
+    }
+
+    document.getElementById("addServiceBtn").addEventListener("click", () => {
+      siteData.services = collectServices();
+      siteData.services.push({ id: uid("service"), name: "", description: "", duration: "", price: "" });
+      renderServicesAdmin();
+      const inputs = document.querySelectorAll(".service-admin-row [data-field='name']");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+    document.getElementById("servicesAdminList").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-service]");
+      if (!button) return;
+      const row = button.closest(".service-admin-row");
+      row.remove();
+    });
+    document.getElementById("saveServicesBtn").addEventListener("click", () => {
+      siteData.services = collectServices();
+      if (saveData()) {
+        renderSite();
+        document.getElementById("servicesStatus").textContent = "Список услуг сохранён.";
+        renderServicesAdmin();
+      }
+    });
+
+    function renderMastersAdmin() {
+      const list = document.getElementById("mastersAdminList");
+      list.innerHTML = siteData.masters.map((master, index) => `<div class="admin-card master-admin-row" data-id="${escapeHTML(master.id || uid("master"))}">
+        <div class="admin-card-head"><strong>Мастер ${index + 1}</strong><button class="admin-remove" type="button" data-remove-master>Удалить</button></div>
+        <div class="admin-card-grid">
+          <div class="form-group"><label>Имя мастера</label><input data-field="name" value="${escapeHTML(master.name || "")}" placeholder="Имя и фамилия"></div>
+          <div class="form-group"><label>Специализация / должность</label><input data-field="role" value="${escapeHTML(master.role || "")}" placeholder="Барбер, топ-барбер..."></div>
+          <div class="form-group"><label>Опыт работы</label><input data-field="experience" value="${escapeHTML(master.experience || "")}" placeholder="Например, 5 лет опыта"></div>
+          <div class="form-group"><label>График работы мастера</label><textarea data-field="schedule" placeholder="Пн–Пт: 10:00–19:00&#10;Сб: 10:00–16:00&#10;Вс: выходной">${escapeHTML(master.schedule || "")}</textarea></div>
+        </div>
+        <div class="admin-photo-row">
+          <img class="admin-photo-preview" data-master-preview alt="Фото мастера">
+          <input class="admin-file" type="file" accept="image/*" data-master-photo>
+        </div>
+      </div>`).join("");
+      if (!siteData.masters.length) list.innerHTML = `<div class="empty-state">Мастера ещё не добавлены. Нажмите «Добавить мастера».</div>`;
+      [...list.querySelectorAll(".master-admin-row")].forEach((row, index) => {
+        const master = siteData.masters[index];
+        row.dataset.photo = master.photo || "";
+        const preview = row.querySelector("[data-master-preview]");
+        if (master.photo) {
+          preview.src = master.photo;
+          preview.style.visibility = "visible";
+        } else {
+          preview.removeAttribute("src");
+          preview.style.visibility = "hidden";
+        }
+      });
+      document.getElementById("mastersStatus").textContent = "";
+    }
+
+    function collectMasters() {
+      return [...document.querySelectorAll(".master-admin-row")].map(row => ({
+        id: row.dataset.id || uid("master"),
+        name: row.querySelector('[data-field="name"]').value.trim(),
+        role: row.querySelector('[data-field="role"]').value.trim(),
+        experience: row.querySelector('[data-field="experience"]').value.trim(),
+        schedule: row.querySelector('[data-field="schedule"]').value.trim(),
+        photo: row.dataset.photo || ""
+      })).filter(master => master.name);
+    }
+
+    document.getElementById("addMasterBtn").addEventListener("click", () => {
+      siteData.masters = collectMasters();
+      siteData.masters.push({ id: uid("master"), name: "", role: "", experience: "", schedule: "", photo: "" });
+      renderMastersAdmin();
+      const inputs = document.querySelectorAll(".master-admin-row [data-field='name']");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+    document.getElementById("mastersAdminList").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-master]");
+      if (button) button.closest(".master-admin-row").remove();
+    });
+    document.getElementById("mastersAdminList").addEventListener("change", async event => {
+      const input = event.target.closest("[data-master-photo]");
+      if (!input || !input.files || !input.files[0]) return;
+      const row = input.closest(".master-admin-row");
+      try {
+        const image = await compressImage(input.files[0], 1200, .76);
+        row.dataset.photo = image;
+        const preview = row.querySelector("[data-master-preview]");
+        preview.src = image;
+        preview.style.visibility = "visible";
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+    document.getElementById("saveMastersBtn").addEventListener("click", () => {
+      siteData.masters = collectMasters();
+      if (saveData()) {
+        renderSite();
+        renderMastersAdmin();
+        document.getElementById("mastersStatus").textContent = "Список мастеров и графики сохранены.";
+      }
+    });
+
+    function renderGalleryAdmin() {
+      const list = document.getElementById("galleryAdminList");
+      list.innerHTML = siteData.gallery.map((item, index) => `<div class="admin-card gallery-admin-row" data-id="${escapeHTML(item.id || uid("photo"))}">
+        <div class="admin-card-head"><strong>Фотография ${index + 1}</strong><button class="admin-remove" type="button" data-remove-gallery>Удалить</button></div>
+        <div class="admin-photo-row"><img class="admin-photo-preview" src="${item.image}" alt="Предпросмотр"></div>
+        <div class="form-group"><label>Подпись к фотографии</label><input data-field="caption" value="${escapeHTML(item.caption || "")}" placeholder="Например, зона ожидания"></div>
+      </div>`).join("");
+      if (!siteData.gallery.length) list.innerHTML = `<div class="empty-state">Фотографии ещё не загружены.</div>`;
+      document.getElementById("galleryStatus").textContent = "";
+    }
+
+    document.getElementById("galleryUpload").addEventListener("change", async event => {
+      const files = [...(event.target.files || [])];
+      if (!files.length) return;
+      const status = document.getElementById("galleryStatus");
+      status.textContent = "Обрабатываем фотографии…";
+      for (const file of files) {
+        try {
+          const image = await compressImage(file, 1400, .76);
+          siteData.gallery.push({ id: uid("photo"), caption: file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " "), image });
+        } catch (error) {
+          console.warn(error);
+        }
+      }
+      renderGalleryAdmin();
+      status.textContent = "Фотографии добавлены. Нажмите «Сохранить фотографии».";
+      event.target.value = "";
+    });
+    document.getElementById("galleryAdminList").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-gallery]");
+      if (!button) return;
+      button.closest(".gallery-admin-row").remove();
+    });
+    document.getElementById("saveGalleryBtn").addEventListener("click", () => {
+      siteData.gallery = [...document.querySelectorAll(".gallery-admin-row")].map(row => ({
+        id: row.dataset.id || uid("photo"),
+        image: row.querySelector("img").src,
+        caption: row.querySelector('[data-field="caption"]').value.trim()
+      }));
+      if (saveData()) {
+        renderSite();
+        renderGalleryAdmin();
+        document.getElementById("galleryStatus").textContent = "Фотографии сохранены.";
+      }
+    });
+
+    function renderReviewsAdmin() {
+      const list = document.getElementById("reviewsAdminList");
+      list.innerHTML = siteData.reviews.map((review, index) => `<div class="admin-card review-admin-row" data-id="${escapeHTML(review.id || uid("review"))}">
+        <div class="admin-card-head"><strong>Отзыв ${index + 1}</strong><button class="admin-remove" type="button" data-remove-review>Удалить</button></div>
+        <div class="admin-card-grid">
+          <div class="form-group"><label>Имя клиента</label><input data-field="name" value="${escapeHTML(review.name || "")}" placeholder="Имя"></div>
+          <div class="form-group"><label>Оценка (1–5)</label><input data-field="rating" type="number" min="1" max="5" value="${escapeHTML(review.rating || 5)}"></div>
+          <div class="form-group"><label>Дата / подпись</label><input data-field="date" value="${escapeHTML(review.date || "")}" placeholder="Например, декабрь 2026"></div>
+          <div class="form-group"><label>Текст отзыва</label><textarea data-field="text" placeholder="Текст настоящего отзыва">${escapeHTML(review.text || "")}</textarea></div>
+        </div>
+      </div>`).join("");
+      if (!siteData.reviews.length) list.innerHTML = `<div class="empty-state">Отзывы ещё не добавлены.</div>`;
+      document.getElementById("reviewsStatus").textContent = "";
+    }
+    function collectReviews() {
+      return [...document.querySelectorAll(".review-admin-row")].map(row => ({
+        id: row.dataset.id || uid("review"),
+        name: row.querySelector('[data-field="name"]').value.trim(),
+        rating: Math.min(5, Math.max(1, Number(row.querySelector('[data-field="rating"]').value) || 5)),
+        date: row.querySelector('[data-field="date"]').value.trim(),
+        text: row.querySelector('[data-field="text"]').value.trim()
+      })).filter(review => review.name && review.text);
+    }
+    document.getElementById("addReviewBtn").addEventListener("click", () => {
+      siteData.reviews = collectReviews();
+      siteData.reviews.push({ id: uid("review"), name: "", rating: 5, date: "", text: "" });
+      renderReviewsAdmin();
+      const inputs = document.querySelectorAll(".review-admin-row [data-field='name']");
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    });
+    document.getElementById("reviewsAdminList").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove-review]");
+      if (button) button.closest(".review-admin-row").remove();
+    });
+    document.getElementById("saveReviewsBtn").addEventListener("click", () => {
+      siteData.reviews = collectReviews();
+      if (saveData()) {
+        renderSite();
+        renderReviewsAdmin();
+        document.getElementById("reviewsStatus").textContent = "Отзывы сохранены.";
+      }
+    });
+
+    // Резервная копия: перенос настроек и фотографий в другой браузер
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "black-line-backup.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById("backupInput").addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = normalizeData(JSON.parse(reader.result));
+          if (!confirm("Импортировать данные из файла? Текущие локальные настройки будут заменены.")) return;
+          siteData = imported;
+          aboutPhotoDraft = siteData.settings.aboutPhoto || "";
+          if (saveData()) {
+            renderSite();
+            fillSettingsForm();
+            renderServicesAdmin();
+            renderMastersAdmin();
+            renderGalleryAdmin();
+            renderReviewsAdmin();
+            alert("Резервная копия импортирована.");
+          }
+        } catch (error) {
+          alert("Не удалось прочитать файл. Выберите корректную резервную копию BLACK LINE (.json).");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    // Галерея и просмотр фотографий
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    function attachGalleryClicks() {
+      document.querySelectorAll(".gallery-item img").forEach(img => {
+        img.onclick = () => {
+          lightboxImage.src = img.src;
+          lightboxImage.alt = img.alt;
+          lightbox.classList.add("active");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.classList.add("locked");
+        };
+      });
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.removeAttribute("src");
+      document.body.classList.remove("locked");
+    }
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+
+    // Закрытие по Escape
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeBooking();
+        closeAdmin();
+        closeLightbox();
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Ненавязчивое появление секций при прокрутке
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .08 });
+      document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    renderSite();
+  </script>
 </body>
 </html>
